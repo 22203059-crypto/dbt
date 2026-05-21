@@ -1,0 +1,1 @@
+SELECT * from {{source('raw','raw_payments')}}

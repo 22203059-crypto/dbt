@@ -1,0 +1,1 @@
+{{profile_model('fact_customer_revenue')}}
