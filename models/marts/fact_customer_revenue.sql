@@ -1,13 +1,14 @@
 SELECT 
-    customer_id,
+    c.first_name || ' ' || c.last_name AS customer_name,
+    c.customer_id,
+    -- Counto.id AS order_id,
+    -- o.status,
+     COUNT(o.id) AS total_orders
+FROM {{ref('stg_customers')}} c
+LEFT JOIN {{ref('stg_orders')}} o 
+ON c.customer_id = o.customer_id
+GROUP BY 
+    c.customer_id,
+    c.first_name,
+    c.last_name
 
-    COUNT(id) AS total_orders,
-
-    CONCAT(first_name, ' ', last_name) AS customer_name
-
-FROM {{ ref('int_customer_orders') }}
-
-GROUP BY
-    customer_id,
-    first_name,
-    last_name
